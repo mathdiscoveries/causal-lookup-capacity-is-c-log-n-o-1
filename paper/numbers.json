@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "detail": "57.0924127270451",
+      "name": "example",
+      "ok": true
+    },
+    {
+      "detail": "56.80995642479068",
+      "name": "reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "disc above circle",
+      "ok": true
+    },
+    {
+      "detail": "92 <= 147.43758937055625",
+      "name": "closed form 2 5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order 2 5",
+      "ok": true
+    },
+    {
+      "detail": "178 <= 287.81603683183914",
+      "name": "closed form 3 5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order 3 5",
+      "ok": true
+    },
+    {
+      "detail": "3933 <= 6797.00922433826",
+      "name": "closed form 8 8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order 8 8",
+      "ok": true
+    },
+    {
+      "detail": "55668 <= 99032.48805827956",
+      "name": "closed form 16 10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order 16 10",
+      "ok": true
+    },
+    {
+      "detail": "2094422391 <= 3937033108.50304",
+      "name": "closed form 64 20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order 64 20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding 24334085",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding 5600800",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding 27037872",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding 2094422391",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "limits": "$2$ & $5$ & $5.45$ & $1$ & $6$ & $92$ \\\\\n$3$ & $5$ & $10.00$ & $2$ & $11$ & $178$ \\\\\n$8$ & $8$ & $134.69$ & $31$ & $149$ & $3{,}933$ \\\\\n$16$ & $10$ & $1{,}434$ & $330$ & $1{,}593$ & $55{,}668$ \\\\\n$64$ & $20$ & $2.43\\cdot10^{7}$ & $5.60\\cdot10^{6}$ & $2.71\\cdot10^{7}$ & $2.10\\cdot10^{9}$ \\\\"
+  },
+  "values": {
+    "discConst": {
+      "auxiliary": false,
+      "key": "discConst",
+      "note": "Lower bound for 1/E of the disc, cut to one decimal",
+      "ratio": null,
+      "raw": "12.1",
+      "tex": "12.1",
+      "word": null
+    },
+    "exampleConst": {
+      "auxiliary": false,
+      "key": "exampleConst",
+      "note": "C for d = 2, beta = 20",
+      "ratio": null,
+      "raw": "11.138",
+      "tex": "11.138",
+      "word": null
+    },
+    "exampleLine": {
+      "auxiliary": false,
+      "key": "exampleLine",
+      "note": "1 + C log 150",
+      "ratio": null,
+      "raw": "56.810",
+      "tex": "56.810",
+      "word": null
+    },
+    "exampleTotal": {
+      "auxiliary": false,
+      "key": "exampleTotal",
+      "note": "Total of the example",
+      "ratio": null,
+      "raw": "57.092",
+      "tex": "57.092",
+      "word": null
+    }
+  }
+}
