@@ -64,7 +64,7 @@ sources:
     location: "Theorem 4 and Proposition 7"
     relationship: adapts
     author_endorsement: n/a
-    note: "With bounded scores, the number of distractors up to which one head can both retrieve and abstain. The logarithm is a score margin, not a number of lookups. Proposition 7 bounds the expected weight on a null option from below, for random background scores. The lower bounds in sphere_bounds, convex_bounds and unmasked_capacity change its setting: every query equals its key, that key takes the place of the null, and the bound holds for some choice of keys. They would follow from Proposition 7 with keys drawn independently from the uniform law on the sphere, or from a measure of least energy on the convex set. The source does not state them. Lean proves them directly, with greedy keys."
+    note: "With bounded scores, the number of distractors up to which one head can both retrieve and abstain. The logarithm is a score margin, not a number of lookups. Proposition 7 bounds the expected weight on a null option from below, for bounded, independent and identically distributed background scores. The lower bounds in sphere_bounds, convex_bounds and unmasked_capacity change its setting: every query equals its key, that key takes the place of the null, and the bound holds for some choice of keys. They would follow from Proposition 7 with keys drawn independently from the uniform law on the sphere, or from a measure of least energy on the convex set. The source does not state them. Lean proves them directly, with greedy keys."
   - title: "Nonstochastic Multi-Armed Bandits with Graph-Structured Feedback"
     authors:
       - "Noga Alon"
@@ -208,7 +208,7 @@ sources:
     location: "Theorem 3"
     relationship: background
     author_endorsement: n/a
-    note: "Causal attention with a diagonal score matrix, where the total is exp(beta) log n + O(1). It does not treat scores from unit queries and keys."
+    note: "Causal attention with a diagonal score matrix. With equal diagonal scores s_i = beta the total is exp(beta) log n + O(1). It does not treat scores from unit queries and keys."
   - title: "Finite-Horizon Observability and Streaming Complexity of Softmax Attention"
     authors:
       - "Jun He"
