@@ -1,0 +1,523 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.Phi",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) =>\n  ∫ (x : ↑(Metric.sphere 0 1)),\n    CausalAttentionLookupCapacityLogLaw.sphereMean β ↑x ∂CausalAttentionLookupCapacityLogLaw.uniformSphere d",
+      "value_typed": "fun (d : ℕ) (β : ℝ) =>\n  ∫ (x : (↑(Metric.sphere 0 1) : Type)),\n    CausalAttentionLookupCapacityLogLaw.sphereMean β\n      (↑x : CausalAttentionLookupCapacityLogLaw.Vec d) ∂CausalAttentionLookupCapacityLogLaw.uniformSphere d"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.Vec",
+      "type": "ℕ → Type",
+      "value": "fun (d : ℕ) => EuclideanSpace ℝ (Fin d)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CausalAttentionLookupCapacityLogLaw.additiveConst.eq_1",
+          "statement": "∀ (d : ℕ) (β : ℝ), CausalAttentionLookupCapacityLogLaw.additiveConst d β = 1 + CausalAttentionLookupCapacityLogLaw.capacityConst d β * (2 * β + (↑d : ℝ) / 4)"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.additiveConst",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) => 1 + CausalAttentionLookupCapacityLogLaw.capacityConst d β * (2 * β + ↑d / 4)",
+      "value_typed": "fun (d : ℕ) (β : ℝ) => 1 + CausalAttentionLookupCapacityLogLaw.capacityConst d β * (2 * β + (↑d : ℝ) / 4)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.biasedTotal",
+      "type": "{d n : ℕ} →\n  ℝ → ℝ → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d n : ℕ} (β c : ℝ) (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∑ i : Fin n,\n    Real.exp (β * inner ℝ (q i) (k i) + c * (↑↑i + 1)) / ∑ j ≤ i, Real.exp (β * inner ℝ (q i) (k j) + c * (↑↑j + 1))",
+      "value_typed": "fun {d n : ℕ} (β c : ℝ) (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∑ i : Fin n,\n    Real.exp (β * inner ℝ (q i) (k i) + c * ((↑(↑i : ℕ) : ℝ) + 1)) /\n      ∑ j ≤ i, Real.exp (β * inner ℝ (q i) (k j) + c * ((↑(↑j : ℕ) : ℝ) + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.capacityConst",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) => Real.exp β / CausalAttentionLookupCapacityLogLaw.Phi d β"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.causalMax",
+      "type": "ℕ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) => sSup (CausalAttentionLookupCapacityLogLaw.causalValues d β n)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.causalTotal",
+      "type": "{d n : ℕ} →\n  ℝ → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d n : ℕ} (β : ℝ) (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∑ i : Fin n, Real.exp (β * inner ℝ (q i) (k i)) / ∑ j ≤ i, Real.exp (β * inner ℝ (q i) (k j))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.causalValues",
+      "type": "ℕ → ℝ → ℕ → Set ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) =>\n  {t : ℝ |\n    ∃ (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d),\n      (∀ (i : Fin n), ‖q i‖ = 1) ∧\n        (∀ (i : Fin n), ‖k i‖ = 1) ∧ t = CausalAttentionLookupCapacityLogLaw.causalTotal β q k}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.distMax",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ℕ → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (n : ℕ) =>\n  sSup (CausalAttentionLookupCapacityLogLaw.distValues β X n)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.distTotal",
+      "type": "{d n : ℕ} →\n  ℝ → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d n : ℕ} (β : ℝ) (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∑ i : Fin n,\n    CausalAttentionLookupCapacityLogLaw.gaussKernel β (q i) (k i) /\n      ∑ j ≤ i, CausalAttentionLookupCapacityLogLaw.gaussKernel β (q i) (k j)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.distValues",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ℕ → Set ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (n : ℕ) =>\n  {t : ℝ |\n    ∃ (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d),\n      (∀ (i : Fin n), q i ∈ X) ∧ (∀ (i : Fin n), k i ∈ X) ∧ t = CausalAttentionLookupCapacityLogLaw.distTotal β q k}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.energy",
+      "type": "{d : ℕ} → ℝ → MeasureTheory.Measure (CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (μ : MeasureTheory.Measure (CausalAttentionLookupCapacityLogLaw.Vec d)) =>\n  ∫ (x : CausalAttentionLookupCapacityLogLaw.Vec d),\n    ∫ (y : CausalAttentionLookupCapacityLogLaw.Vec d), CausalAttentionLookupCapacityLogLaw.gaussKernel β x y ∂μ ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.energyValues",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → Set ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) =>\n  {e : ℝ |\n    ∃ (μ : MeasureTheory.Measure (CausalAttentionLookupCapacityLogLaw.Vec d)),\n      MeasureTheory.IsProbabilityMeasure μ ∧ μ Xᶜ = 0 ∧ e = CausalAttentionLookupCapacityLogLaw.energy β μ}",
+      "value_typed": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) =>\n  {e : ℝ |\n    ∃ (μ : MeasureTheory.Measure (CausalAttentionLookupCapacityLogLaw.Vec d)),\n      MeasureTheory.IsProbabilityMeasure μ ∧\n        (μ : Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ENNReal) Xᶜ = 0 ∧\n          e = CausalAttentionLookupCapacityLogLaw.energy β μ}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+      "type": "{d : ℕ} → ℝ → CausalAttentionLookupCapacityLogLaw.Vec d → CausalAttentionLookupCapacityLogLaw.Vec d → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (x y : CausalAttentionLookupCapacityLogLaw.Vec d) => Real.exp (-(β / 2) * ‖x - y‖ ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.minEnergy",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) =>\n  sInf (CausalAttentionLookupCapacityLogLaw.energyValues β X)"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalAttentionLookupCapacityLogLaw.sphereMean.eq_1",
+          "statement": "∀ {d : ℕ} (β : ℝ) (x : CausalAttentionLookupCapacityLogLaw.Vec d), CausalAttentionLookupCapacityLogLaw.sphereMean β x = ∫ (y : (↑(Metric.sphere 0 1) : Type)), Real.exp (β * inner ℝ x (↑y : CausalAttentionLookupCapacityLogLaw.Vec d)) ∂CausalAttentionLookupCapacityLogLaw.uniformSphere d"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.sphereMean",
+      "type": "{d : ℕ} → ℝ → CausalAttentionLookupCapacityLogLaw.Vec d → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (x : CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∫ (y : ↑(Metric.sphere 0 1)), Real.exp (β * inner ℝ x ↑y) ∂CausalAttentionLookupCapacityLogLaw.uniformSphere d",
+      "value_typed": "fun {d : ℕ} (β : ℝ) (x : CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∫ (y : (↑(Metric.sphere 0 1) : Type)),\n    Real.exp\n      (β *\n        inner ℝ x (↑y : CausalAttentionLookupCapacityLogLaw.Vec d)) ∂CausalAttentionLookupCapacityLogLaw.uniformSphere d"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.tiedDistMax",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ℕ → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (n : ℕ) =>\n  sSup (CausalAttentionLookupCapacityLogLaw.tiedDistValues β X n)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.tiedDistValues",
+      "type": "{d : ℕ} → ℝ → Set (CausalAttentionLookupCapacityLogLaw.Vec d) → ℕ → Set ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (n : ℕ) =>\n  {t : ℝ |\n    ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d),\n      (∀ (i : Fin n), k i ∈ X) ∧ t = CausalAttentionLookupCapacityLogLaw.distTotal β k k}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.tiedMax",
+      "type": "ℕ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) => sSup (CausalAttentionLookupCapacityLogLaw.tiedValues d β n)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.tiedValues",
+      "type": "ℕ → ℝ → ℕ → Set ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) =>\n  {t : ℝ |\n    ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d),\n      (∀ (i : Fin n), ‖k i‖ = 1) ∧ t = CausalAttentionLookupCapacityLogLaw.causalTotal β k k}"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalAttentionLookupCapacityLogLaw.uniformSphere.eq_1",
+          "statement": "∀ (d : ℕ), CausalAttentionLookupCapacityLogLaw.uniformSphere d = ((MeasureTheory.volume.toSphere : Set (↑(Metric.sphere 0 1) : Type) → ENNReal) Set.univ)⁻¹ • MeasureTheory.volume.toSphere"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.uniformSphere",
+      "type": "(d : ℕ) → MeasureTheory.Measure ↑(Metric.sphere 0 1)",
+      "type_typed": "(d : ℕ) → MeasureTheory.Measure (↑(Metric.sphere 0 1) : Type)",
+      "value": "fun (d : ℕ) => (MeasureTheory.volume.toSphere Set.univ)⁻¹ • MeasureTheory.volume.toSphere",
+      "value_typed": "fun (d : ℕ) =>\n  ((MeasureTheory.volume.toSphere : Set (↑(Metric.sphere 0 1) : Type) → ENNReal) Set.univ)⁻¹ •\n    MeasureTheory.volume.toSphere"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.unmaskedMax",
+      "type": "ℕ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) => sSup (CausalAttentionLookupCapacityLogLaw.unmaskedValues d β n)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.unmaskedTotal",
+      "type": "{d n : ℕ} →\n  ℝ → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → (Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) → ℝ",
+      "value": "fun {d n : ℕ} (β : ℝ) (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) =>\n  ∑ i : Fin n, Real.exp (β * inner ℝ (q i) (k i)) / ∑ j : Fin n, Real.exp (β * inner ℝ (q i) (k j))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalAttentionLookupCapacityLogLaw.unmaskedValues",
+      "type": "ℕ → ℝ → ℕ → Set ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) (n : ℕ) =>\n  {t : ℝ |\n    ∃ (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d),\n      (∀ (i : Fin n), ‖q i‖ = 1) ∧\n        (∀ (i : Fin n), ‖k i‖ = 1) ∧ t = CausalAttentionLookupCapacityLogLaw.unmaskedTotal β q k}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.Phi",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additiveConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.biasedTotal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.capacityConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causalMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causalTotal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.distMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.distTotal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.energy",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.key_biases",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.minEnergy",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphereMean",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.tiedDistMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.tiedMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.uniformSphere",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedTotal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "statement": "∃ (q : Fin 150 → CausalAttentionLookupCapacityLogLaw.Vec 2) (k : Fin 150 → CausalAttentionLookupCapacityLogLaw.Vec 2), (∀ (i : Fin 150), k i = !₂[Real.cos (4 * ↑↑i / 149), Real.sin (4 * ↑↑i / 149)]) ∧ (∀ (i : Fin 150), q i = !₂[Real.cos (4 * ↑↑i / 149 + 1), Real.sin (4 * ↑↑i / 149 + 1)]) ∧ (∀ (i : Fin 150), ‖q i‖ = 1) ∧ (∀ (i : Fin 150), ‖k i‖ = 1) ∧ |CausalAttentionLookupCapacityLogLaw.causalTotal 20 q k - 57.092| < 1e-3 ∧ |1 + CausalAttentionLookupCapacityLogLaw.capacityConst 2 20 * Real.log 150 - 56.810| < 1e-3 ∧ 1 + CausalAttentionLookupCapacityLogLaw.capacityConst 2 20 * Real.log 150 < CausalAttentionLookupCapacityLogLaw.causalTotal 20 q k",
+      "statement_sha256": "a1a4a01f18a18081964e201097180c8a12a60db0b614d4bccdd91498e4227154",
+      "statement_typed": "∃ (q : Fin 150 → CausalAttentionLookupCapacityLogLaw.Vec 2) (k : Fin 150 → CausalAttentionLookupCapacityLogLaw.Vec 2), (∀ (i : Fin 150), k i = !₂[Real.cos (4 * (↑(↑i : ℕ) : ℝ) / 149), Real.sin (4 * (↑(↑i : ℕ) : ℝ) / 149)]) ∧ (∀ (i : Fin 150), q i = !₂[Real.cos (4 * (↑(↑i : ℕ) : ℝ) / 149 + 1), Real.sin (4 * (↑(↑i : ℕ) : ℝ) / 149 + 1)]) ∧ (∀ (i : Fin 150), ‖q i‖ = 1) ∧ (∀ (i : Fin 150), ‖k i‖ = 1) ∧ |CausalAttentionLookupCapacityLogLaw.causalTotal 20 q k - 57.092| < 1e-3 ∧ |1 + CausalAttentionLookupCapacityLogLaw.capacityConst 2 20 * Real.log 150 - 56.810| < 1e-3 ∧ 1 + CausalAttentionLookupCapacityLogLaw.capacityConst 2 20 * Real.log 150 < CausalAttentionLookupCapacityLogLaw.causalTotal 20 q k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (x : CausalAttentionLookupCapacityLogLaw.Vec d), ‖x‖ = 1 → CausalAttentionLookupCapacityLogLaw.capacityConst d β = Real.exp β / CausalAttentionLookupCapacityLogLaw.sphereMean β x) ∧ IsLUB {t : ℝ | ∃ (n : ℕ) (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ t = CausalAttentionLookupCapacityLogLaw.unmaskedTotal β q k} (CausalAttentionLookupCapacityLogLaw.capacityConst d β) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ (∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.causalValues d β n) (CausalAttentionLookupCapacityLogLaw.causalMax d β n) ∧ |CausalAttentionLookupCapacityLogLaw.causalMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n| ≤ B ∧ (∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → CausalAttentionLookupCapacityLogLaw.causalTotal β q k ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n + B ∧ ∀ (π : Equiv.Perm (Fin n)), (CausalAttentionLookupCapacityLogLaw.causalTotal β q fun (i : Fin n) => k (π i)) ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n + B) ∧ ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖k i‖ = 1) ∧ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n - B ≤ CausalAttentionLookupCapacityLogLaw.causalTotal β k k) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.causalMax d β n / (CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n)) Filter.atTop (nhds 1)",
+      "statement_sha256": "686c5c2a4a4376c6019b65c24018da9636f70a18b4d3a08d180f21e794bac557",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (x : CausalAttentionLookupCapacityLogLaw.Vec d), ‖x‖ = 1 → CausalAttentionLookupCapacityLogLaw.capacityConst d β = Real.exp β / CausalAttentionLookupCapacityLogLaw.sphereMean β x) ∧ IsLUB {t : ℝ | ∃ (n : ℕ) (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ t = CausalAttentionLookupCapacityLogLaw.unmaskedTotal β q k} (CausalAttentionLookupCapacityLogLaw.capacityConst d β) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ (∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.causalValues d β n) (CausalAttentionLookupCapacityLogLaw.causalMax d β n) ∧ |CausalAttentionLookupCapacityLogLaw.causalMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ)| ≤ B ∧ (∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → CausalAttentionLookupCapacityLogLaw.causalTotal β q k ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) + B ∧ ∀ (π : Equiv.Perm (Fin n)), (CausalAttentionLookupCapacityLogLaw.causalTotal β q fun (i : Fin n) => k ((π : Fin n → Fin n) i)) ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) + B) ∧ ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖k i‖ = 1) ∧ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) - B ≤ CausalAttentionLookupCapacityLogLaw.causalTotal β k k) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.causalMax d β n / (CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 → (1 - ε) * ↑n ≤ CausalAttentionLookupCapacityLogLaw.causalTotal β q k → (1 - ε) * ↑n ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n + CausalAttentionLookupCapacityLogLaw.additiveConst d β ∧ ↑n ≤ 2 * (CausalAttentionLookupCapacityLogLaw.capacityConst d β / (1 - ε)) * (Real.log (2 * (CausalAttentionLookupCapacityLogLaw.capacityConst d β / (1 - ε))) - 1) + 2 * (CausalAttentionLookupCapacityLogLaw.additiveConst d β / (1 - ε))",
+      "statement_sha256": "a3a039b7b5d5e81f31ab9aa66753ce0ff60fe583579fcd00df0b42feb27ddaf9",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 → (1 - ε) * (↑n : ℝ) ≤ CausalAttentionLookupCapacityLogLaw.causalTotal β q k → (1 - ε) * (↑n : ℝ) ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) + CausalAttentionLookupCapacityLogLaw.additiveConst d β ∧ (↑n : ℝ) ≤ 2 * (CausalAttentionLookupCapacityLogLaw.capacityConst d β / (1 - ε)) * (Real.log (2 * (CausalAttentionLookupCapacityLogLaw.capacityConst d β / (1 - ε))) - 1) + 2 * (CausalAttentionLookupCapacityLogLaw.additiveConst d β / (1 - ε))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "statement": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)), X.Nonempty → IsCompact X → Convex ℝ X → ∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → |CausalAttentionLookupCapacityLogLaw.distMax β X n - Real.log ↑n / CausalAttentionLookupCapacityLogLaw.minEnergy β X| ≤ B ∧ |CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n - Real.log ↑n / CausalAttentionLookupCapacityLogLaw.minEnergy β X| ≤ B",
+      "statement_sha256": "c6da0caaf816715b37407d05ef5a7e7104a3681639eb9e821a5d73fbda793b13",
+      "statement_typed": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)), X.Nonempty → IsCompact X → Convex ℝ X → ∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → |CausalAttentionLookupCapacityLogLaw.distMax β X n - Real.log (↑n : ℝ) / CausalAttentionLookupCapacityLogLaw.minEnergy β X| ≤ B ∧ |CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n - Real.log (↑n : ℝ) / CausalAttentionLookupCapacityLogLaw.minEnergy β X| ≤ B"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "statement": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)), X.Nonempty → IsCompact X → Convex ℝ X → ∀ (n : ℕ), 1 ≤ n → IsLeast (CausalAttentionLookupCapacityLogLaw.energyValues β X) (CausalAttentionLookupCapacityLogLaw.minEnergy β X) ∧ 0 < CausalAttentionLookupCapacityLogLaw.minEnergy β X ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.tiedDistValues β X n) (CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n) ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.distValues β X n) (CausalAttentionLookupCapacityLogLaw.distMax β X n) ∧ Real.log (1 + ↑n * CausalAttentionLookupCapacityLogLaw.minEnergy β X) / CausalAttentionLookupCapacityLogLaw.minEnergy β X ≤ CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n ∧ CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n ≤ CausalAttentionLookupCapacityLogLaw.distMax β X n ∧ CausalAttentionLookupCapacityLogLaw.distMax β X n ≤ (Real.log ↑n + β * Metric.diam X ^ 2 + ↑d / 4) / CausalAttentionLookupCapacityLogLaw.minEnergy β X + 1",
+      "statement_sha256": "43ee471d3793a8b22e51666b9a192c3604275ee2731d9ab0a3264aaac39e5f67",
+      "statement_typed": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)), X.Nonempty → IsCompact X → Convex ℝ X → ∀ (n : ℕ), 1 ≤ n → IsLeast (CausalAttentionLookupCapacityLogLaw.energyValues β X) (CausalAttentionLookupCapacityLogLaw.minEnergy β X) ∧ 0 < CausalAttentionLookupCapacityLogLaw.minEnergy β X ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.tiedDistValues β X n) (CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n) ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.distValues β X n) (CausalAttentionLookupCapacityLogLaw.distMax β X n) ∧ Real.log (1 + (↑n : ℝ) * CausalAttentionLookupCapacityLogLaw.minEnergy β X) / CausalAttentionLookupCapacityLogLaw.minEnergy β X ≤ CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n ∧ CausalAttentionLookupCapacityLogLaw.tiedDistMax β X n ≤ CausalAttentionLookupCapacityLogLaw.distMax β X n ∧ CausalAttentionLookupCapacityLogLaw.distMax β X n ≤ (Real.log (↑n : ℝ) + β * Metric.diam X ^ 2 + (↑d : ℝ) / 4) / CausalAttentionLookupCapacityLogLaw.minEnergy β X + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.key_biases",
+      "statement": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (n : ℕ), (∀ (c : ℝ), 0 < c → ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → ↑n / (1 + Real.exp (2 * β) / (Real.exp c - 1)) ≤ CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k ∧ CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k ≤ ↑n) ∧ Filter.Tendsto (fun (c : ℝ) => ↑n / (1 + Real.exp (2 * β) / (Real.exp c - 1))) Filter.atTop (nhds ↑n) ∧ ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → Filter.Tendsto (fun (c : ℝ) => CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k) Filter.atTop (nhds ↑n)",
+      "statement_sha256": "e4a8d04d6f2798a40662e0cef28f1a6553ba61df37b9920def1cad638a217dae",
+      "statement_typed": "∀ (d : ℕ) (β : ℝ), 0 < β → ∀ (n : ℕ), (∀ (c : ℝ), 0 < c → ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → (↑n : ℝ) / (1 + Real.exp (2 * β) / (Real.exp c - 1)) ≤ CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k ∧ CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k ≤ (↑n : ℝ)) ∧ Filter.Tendsto (fun (c : ℝ) => (↑n : ℝ) / (1 + Real.exp (2 * β) / (Real.exp c - 1))) Filter.atTop (nhds (↑n : ℝ)) ∧ ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ = 1) → (∀ (i : Fin n), ‖k i‖ = 1) → Filter.Tendsto (fun (c : ℝ) => CausalAttentionLookupCapacityLogLaw.biasedTotal β c q k) Filter.atTop (nhds (↑n : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.causalMax d β n / Real.log ↑n) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.tiedMax d β n / Real.log ↑n) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ ∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → |CausalAttentionLookupCapacityLogLaw.causalMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n| ≤ B ∧ |CausalAttentionLookupCapacityLogLaw.tiedMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n| ≤ B",
+      "statement_sha256": "fee98efe83c5da4ea340d436e643426d42b8e5c7b1f825f5d041a6218d9bf98c",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.causalMax d β n / Real.log (↑n : ℝ)) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ Filter.Tendsto (fun (n : ℕ) => CausalAttentionLookupCapacityLogLaw.tiedMax d β n / Real.log (↑n : ℝ)) Filter.atTop (nhds (CausalAttentionLookupCapacityLogLaw.capacityConst d β)) ∧ ∃ (B : ℝ), ∀ (n : ℕ), 1 ≤ n → |CausalAttentionLookupCapacityLogLaw.causalMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ)| ≤ B ∧ |CausalAttentionLookupCapacityLogLaw.tiedMax d β n - CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ)| ≤ B"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.tiedValues d β n) (CausalAttentionLookupCapacityLogLaw.tiedMax d β n) ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.causalValues d β n) (CausalAttentionLookupCapacityLogLaw.causalMax d β n) ∧ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (1 + ↑n / CausalAttentionLookupCapacityLogLaw.capacityConst d β) ≤ CausalAttentionLookupCapacityLogLaw.tiedMax d β n ∧ CausalAttentionLookupCapacityLogLaw.tiedMax d β n ≤ CausalAttentionLookupCapacityLogLaw.causalMax d β n ∧ CausalAttentionLookupCapacityLogLaw.causalMax d β n ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n + CausalAttentionLookupCapacityLogLaw.additiveConst d β ∧ ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ ≤ 1) → (∀ (i : Fin n), ‖k i‖ = 1) → CausalAttentionLookupCapacityLogLaw.causalTotal β q k ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log ↑n + CausalAttentionLookupCapacityLogLaw.additiveConst d β",
+      "statement_sha256": "bb54c9c685cef2068be971e469b2ee0f54c11f62589a544ebba96dcc735b8e68",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.tiedValues d β n) (CausalAttentionLookupCapacityLogLaw.tiedMax d β n) ∧ IsGreatest (CausalAttentionLookupCapacityLogLaw.causalValues d β n) (CausalAttentionLookupCapacityLogLaw.causalMax d β n) ∧ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (1 + (↑n : ℝ) / CausalAttentionLookupCapacityLogLaw.capacityConst d β) ≤ CausalAttentionLookupCapacityLogLaw.tiedMax d β n ∧ CausalAttentionLookupCapacityLogLaw.tiedMax d β n ≤ CausalAttentionLookupCapacityLogLaw.causalMax d β n ∧ CausalAttentionLookupCapacityLogLaw.causalMax d β n ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) + CausalAttentionLookupCapacityLogLaw.additiveConst d β ∧ ∀ (q k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖q i‖ ≤ 1) → (∀ (i : Fin n), ‖k i‖ = 1) → CausalAttentionLookupCapacityLogLaw.causalTotal β q k ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β * Real.log (↑n : ℝ) + CausalAttentionLookupCapacityLogLaw.additiveConst d β"
+    },
+    {
+      "name": "CausalAttentionLookupCapacityLogLaw.sphere_mean_constant",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (x : CausalAttentionLookupCapacityLogLaw.Vec d), ‖x‖ = 1 → CausalAttentionLookupCapacityLogLaw.sphereMean β x = CausalAttentionLookupCapacityLogLaw.Phi d β",
+      "statement_sha256": "85cace68f0ccbcfeb4da6a4a091671ce1032b0f2422be359a407646309ab6613"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.unmaskedValues d β n) (CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n) ∧ CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β ∧ ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖k i‖ = 1) ∧ ↑n / (1 + (↑n - 1) / CausalAttentionLookupCapacityLogLaw.capacityConst d β) ≤ CausalAttentionLookupCapacityLogLaw.unmaskedTotal β k k",
+      "statement_sha256": "2a0185ec8c51a3225e494ec3c3e16fd3d75080f93cf2bc94d8214afcd7d4f569",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → ∀ (n : ℕ), 1 ≤ n → IsGreatest (CausalAttentionLookupCapacityLogLaw.unmaskedValues d β n) (CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n) ∧ CausalAttentionLookupCapacityLogLaw.unmaskedMax d β n ≤ CausalAttentionLookupCapacityLogLaw.capacityConst d β ∧ ∃ (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d), (∀ (i : Fin n), ‖k i‖ = 1) ∧ (↑n : ℝ) / (1 + ((↑n : ℝ) - 1) / CausalAttentionLookupCapacityLogLaw.capacityConst d β) ≤ CausalAttentionLookupCapacityLogLaw.unmaskedTotal β k k"
+    }
+  ]
+}

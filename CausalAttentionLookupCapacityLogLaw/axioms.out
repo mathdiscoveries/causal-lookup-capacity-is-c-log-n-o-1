@@ -1,0 +1,357 @@
+'CausalAttentionLookupCapacityLogLaw.Phi_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Phi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Phi_two_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Phi_two_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.Phi_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.Phi_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.Vec_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.Vec_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.additiveConst_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.additiveConst_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.biasedTotal_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.biasedTotal_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.capacityConst_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.capacityConst_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalMax_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalMax_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalTotal_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalTotal_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalValues_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causalValues_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.causal_lookup_log_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.context_length_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.convex_asymptotics_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.convex_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distMax_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distMax_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distTotal_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distTotal_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distValues_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.distValues_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.energyValues_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.energyValues_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.energy_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.energy_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.gaussKernel_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.gaussKernel_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.key_biases_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.minEnergy_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.minEnergy_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.sphereMean_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.sphereMean_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.sphere_asymptotics_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.sphere_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.sphere_mean_constant_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedDistMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedDistMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedDistValues_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedDistValues_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedMax_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedMax_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedValues_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.tiedValues_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.uniformSphere_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.uniformSphere_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedTotal_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedTotal_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedValues_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmaskedValues_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.Sanity.unmasked_capacity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.abs_cos_sub_cosNum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.abs_cos_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.abs_inner_dir_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.abs_inner_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.abs_sub_le_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.additive_term_one_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.arcSum_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.arcTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.arc_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.arc_total_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.biasedTotal_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.biased_weight_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_const_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_mul_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_sq_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.bump_zero_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.capacityConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.capacityConst_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.causalTotal_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.causalTotal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.causalTotal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.causalValues_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.context_length_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_bump_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_bump_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_causalTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_distTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_gaussKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_gaussKernel_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_gaussKernel_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_sphereMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.continuous_unmaskedTotal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.convex_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.convex_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.cosDen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.cosNum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.dirMoment_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.dirMoment_mul_norm_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.dirMoment_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.dirMoment_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.distTotal_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.distTotal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.distTotal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.distValues_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energyValues_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.energy_sphereLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.entryOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_distTotal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_midpoint_potential_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exists_unit_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.expDen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.expNum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exp_cos_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exp_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exp_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.exp_twenty_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussKernel_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussKernel_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussKernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussKernel_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussKernel_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gaussMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gauss_moment_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.gauss_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.hasDerivAt_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.hasSum_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.hasSum_dirExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.inner_circlePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.inner_moment_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.inner_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.instIsFiniteMeasureVecGaussW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_bounded_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_exp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_exp_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_exp_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_gaussKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_gaussKernel_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_gaussW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_gauss_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_norm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_root_sq_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integrable_two_bumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_mul_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_mul_bump_mul_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_sq_mul_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_zero_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_bump_zero_sq_mul_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_dir_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_exp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_exp_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_gaussW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_gauss_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_root_mul_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_root_sq_mul_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_sphereLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_swap_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_two_bumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_uniform_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_uniform_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.integral_uniform_inner_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isCompact_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_causalMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_distMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_tiedDistMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_tiedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isGreatest_unmaskedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isLeast_minEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isProbabilityMeasure_sphereLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.isProbabilityMeasure_uniformSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.key_biases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.le_exp_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.le_of_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.log_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.log_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.log_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.measurable_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.mid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.minEnergy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_circlePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_moment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_moment_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_moment_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_smul_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.norm_sq_sub_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.one_add_const_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.one_le_capacityConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.potential_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.potential_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.potential_sphereLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.ratio_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.re_expSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.second_moment_sphereLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphereLaw_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphereMean_eq_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphereMean_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphere_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphere_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sphere_mean_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sum_exp_neg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sum_potential_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sum_potential_ratio_univ_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.sum_ratio_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tendsto_bias_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tendsto_div_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tendsto_log_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tendsto_unmasked_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tiedDistValues_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.tiedValues_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.two_bumps_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.uniformSphere_cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.uniformSphere_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.unmaskedTotal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.unmaskedTotal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.unmaskedValues_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.unmasked_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAttentionLookupCapacityLogLaw.weight_le_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

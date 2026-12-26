@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+    "CausalAttentionLookupCapacityLogLaw.sphere_mean_constant",
+    "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+    "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+    "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+    "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+    "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+    "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+    "CausalAttentionLookupCapacityLogLaw.key_biases",
+    "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

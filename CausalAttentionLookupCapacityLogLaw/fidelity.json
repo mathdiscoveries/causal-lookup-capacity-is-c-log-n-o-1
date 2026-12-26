@@ -1,0 +1,618 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "b21a88447a4e32f3c3ed7a135f2db3b0f650607c6e935c041b60f84e7aec8932",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 251,
+    "specification_definitions": 24,
+    "compared_theorems": 10,
+    "supporting": 241,
+    "note": "Verify.lean requests 251 axiom reports, covering 10 compared theorems and 241 supporting declarations including the Gaussian finiteness instance and 57 Sanity results. The 24 written specification definitions include Vec. The comparator records 29 definition checks including five generated proof names. The wider trusted definition surface has 60 names. Definitions and the EntryOk decidability instance lack standalone axiom queries."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "\"For unit queries and keys at inverse temperature beta, we prove that the maximum is C log n + O(1), where C is the exact limit without the mask. This holds in every dimension d >= 2 and for every beta > 0. Reordering the keys or using queries different from the keys cannot improve C.\" and \"The factor log n is a statement about growth: the masked maximum divided by C log n tends to 1.\" and \"The least upper bound of the sum of these weights, over all n and all unit queries and keys, is exactly C_d(beta).\"",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "lean_statement_sha256": "686c5c2a4a4376c6019b65c24018da9636f70a18b4d3a08d180f21e794bac557",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For fixed d and β one B works for every positive length. The theorem combines attainment, two-sided error, the bound for every permutation with queries fixed, tied witnesses and the normalized limit. It gives both the unmasked least upper bound and convergence of the maxima. Length zero adds only zero.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.causal_lookup_log_law_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "Phi_d(beta) is the average of exp(beta <x,y>) over y uniform on S^{d-1} (it does not depend on the unit vector x).",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.sphere_mean_constant",
+      "lean_statement_sha256": "85cace68f0ccbcfeb4da6a4a091671ce1032b0f2422be359a407646309ab6613",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Every unit x has sphereMean β x equal to the double average Phi d β. This pointwise identity makes the choice of x immaterial.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.sphere_mean_constant_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "For every n >= 1 no choice of unit queries and keys exceeds C_d(beta), and some unit keys with q_i = k_i reach at least n / (1 + (n-1)/C_d(beta))",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+      "lean_statement_sha256": "2a0185ec8c51a3225e494ec3c3e16fd3d75080f93cf2bc94d8214afcd7d4f569",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The attained unmasked maximum bounds every unit pair and is at most C. Tied keys realize the stated lower estimate. The additional limit “which tends to C_d(beta) as n -> infinity.” follows from tendsto_unmasked_lower applied to capacityConst_pos, as in causal_lookup_log_law.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.unmasked_capacity_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "\"C_d(beta) log(1 + n/C_d(beta)) <= S_n^=(d,beta) <= S_n(d,beta) <= C_d(beta) log n + B(d,beta).\" and \"The upper bound also holds when the queries are allowed to be any vectors with |q_i| <= 1, the keys still being unit vectors.\"",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "lean_statement_sha256": "bb54c9c685cef2068be971e469b2ee0f54c11f62589a544ebba96dcc735b8e68",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Both greatest elements and all three inequalities appear with the explicit additiveConst. The final quantifier permits every query in the closed unit ball while keeping the keys unit.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.sphere_bounds_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "S_n(d,beta) / log n -> C_d(beta) and S_n^=(d,beta) / log n -> C_d(beta) as n -> infinity, and S_n(d,beta) = C_d(beta) log n + O(1) with d and beta fixed.",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "lean_statement_sha256": "fee98efe83c5da4ea340d436e643426d42b8e5c7b1f825f5d041a6218d9bf98c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Both ratios converge to C. A common absolute error bound for all n ≥ 1 also supplies the asserted bounded remainder.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.sphere_asymptotics_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "Let X be a nonempty compact convex subset of R^d with diameter D, beta > 0 and n >= 1. The least energy E, the minimum of the double integral of exp(-(beta/2)|x-y|^2) over Borel probability measures on X, is attained and positive. For a causally masked head with scores -(beta/2)|q_i-k_j|^2, the largest total S_n(X) over n queries and n keys in X and the largest total S_n^=(X) with every query equal to its key are attained, and log(1+nE)/E <= S_n^=(X) <= S_n(X) <= (log n + beta D^2 + d/4)/E + 1.",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "lean_statement_sha256": "43ee471d3793a8b22e51666b9a192c3604275ee2731d9ab0a3264aaac39e5f67",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The energy minimum is attained and strictly positive. Both maxima are attained and satisfy the full chain with Metric.diam X and the final 1 outside the quotient. The quantification includes dimension zero.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.convex_bounds_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "Consequently S_n(X) = log(n)/E(X) + O(1) as n -> infinity with X and beta fixed, and the same holds for S_n^=(X).",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "lean_statement_sha256": "c6da0caaf816715b37407d05ef5a7e7104a3681639eb9e821a5d73fbda793b13",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For each fixed X and β a single real bound works at every positive length for both errors from log(n)/E(X).",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.convex_asymptotics_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "\"In the sphere setting let 0 <= eps < 1. If T_n >= (1-eps) n, then\" \"(1-eps) n <= C_d(beta) log n + B(d,beta),\" \"and therefore n <= 2a (log(2a) - 1) + 2b, where a = C_d(beta)/(1-eps) and b = B(d,beta)/(1-eps).\"",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "lean_statement_sha256": "a3a039b7b5d5e81f31ab9aa66753ce0ff60fe583579fcd00df0b42feb27ddaf9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Under the inclusive threshold and both bounds on ε the theorem supplies both inequalities, with C/(1−ε) and B/(1−ε) substituted directly.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.context_length_limit_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "\"In the sphere setting replace the score beta <q_i,k_j> by beta <q_i,k_j> + c j with c > 0. Then for all unit q_i, k_i,\" \"T_n >= n / (1 + e^{2 beta}/(e^c - 1)),\" \"which tends to n as c -> infinity.\"",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.key_biases",
+      "lean_statement_sha256": "e4a8d04d6f2798a40662e0cef28f1a6553ba61df37b9920def1cad638a217dae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The bias uses the one-based key position. For every c > 0 the total lies between the stated expression and n. The expression and the total for each fixed unit pair both converge to n. All target dimensions and lengths are included.",
+      "nonvacuous_witness": "CausalAttentionLookupCapacityLogLaw.Sanity.key_biases_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "For d = 2, beta = 20 and n = 150, take the keys at angles 4i/149 (i = 0, ..., 149) and each query 1 radian ahead of its key. Then T_n is about 57.092, while 1 + C_d(beta) log n is about 56.810.",
+      "lean_theorem": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "lean_statement_sha256": "a1a4a01f18a18081964e201097180c8a12a60db0b614d4bccdd91498e4227154",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The witness fixes every coordinate, proves both unit constraints and bounds each absolute error strictly below 0.001. It also gives the strict inequality disproving the additive term 1."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.Vec",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill, Chapter 1, Euclidean spaces. This work specifies ℝᵈ in “Setting on the sphere” and “Setting on a convex set”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Vec d abbreviates the real Euclidean space with coordinates indexed by Fin d. The dimension is a natural number."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.uniformSphere",
+      "discipline": "stat-ml",
+      "canonical_reference": "Folland, Real Analysis, 2nd ed., Wiley, Theorem 2.49, for surface measure in polar coordinates. This work takes the uniform law on the unit sphere in “Setting on the sphere”, in the definition of Φ, and in the proof of Theorem 1, Step 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The measure on the sphere of radius one about zero is volume.toSphere scaled by the extended nonnegative real inverse of its total mass. The definition has no dimension hypothesis."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.sphereMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Mardia and Jupp, Directional Statistics, Wiley, Chapter 9, for the von Mises–Fisher exponential and its normalization. This work gives the integral over y in “Setting on the sphere”, in the definition of Φ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any vector x and real β this is the integral of exp(β⟨x,y⟩) against uniformSphere d in y. The argument x carries no norm constraint."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.Phi",
+      "discipline": "stat-ml",
+      "canonical_reference": "Mardia and Jupp, Directional Statistics, Wiley, Chapter 9, for the von Mises–Fisher exponential and its normalization. This work specifies Φ in “Setting on the sphere” and identifies it with the single spherical mean in the proof, Step 2, equation (2.1).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Phi d β integrates sphereMean β x over x with respect to uniformSphere d. The outer integral eliminates the need to choose a particular x."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.capacityConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for the reciprocal energy interpretation of unmasked capacity. This work gives the spherical formula for C in “Setting on the sphere” and equation (2.1) of the proof.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is exp(β) divided by Phi d β in ℝ, with no hypothesis on d or β. Real division gives zero if the denominator is zero."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.additiveConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on the sphere”, formula for B(d,β), and Theorem 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression is 1 + (capacityConst d β) · (2β + d/4), with d converted to a real before division by four."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.causalTotal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems 30 (2017), §§3.2.1 and 3.2.3, for dot-product softmax and causal masking. Defined by this work in “Setting on the sphere” as the diagonal sum Tₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each row contributes exp(β⟨qᵢ,kᵢ⟩) divided by the sum of exp(β⟨qᵢ,kⱼ⟩) over j ≤ i. The sum runs over all positions, with no norm hypotheses on q or k."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.causalValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on the sphere”, the feasible totals defining Sₙ(d,β).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A real t belongs if there are two length-n families q and k, each pointwise of norm one, for which t equals causalTotal β q k. No relation between the two families is imposed."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.causalMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on the sphere”, Sₙ(d,β) in Theorem 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the real supremum of causalValues d β n. Its definition makes no assertion that the set contains its supremum."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.tiedValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on the sphere”, the feasible totals defining Sₙ^=(d,β).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The set comprises causalTotal β k k for length-n families k of unit vectors. The two arguments are the same indexed family."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.tiedMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on the sphere”, Sₙ^=(d,β) in Theorem 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This takes the real supremum of tiedValues d β n for the supplied dimension, parameter and length."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.unmaskedTotal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for the unmasked retrieval objective. This work gives the diagonal weights and their sum in “The head without a mask”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The diagonal exponential for each qᵢ is divided by the sum over every key position for that same qᵢ. The resulting ratios are summed without assumptions on the vector norms."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.unmaskedValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for the unmasked objective. This work specifies the feasible totals at each length in “The head without a mask”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership requires a pair of unit-vector families indexed by Fin n whose unmaskedTotal β q k is the specified real value. Positions may repeat vectors."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.unmaskedMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for unmasked retrieval capacity. This work specifies the fixed-length maximum in the statement of unmasked_capacity, for the weights in “The head without a mask”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For one supplied n the result is sSup of unmaskedValues d β n. The supremum is taken at that length."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.biasedTotal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems 30 (2017), §§3.2.1 and 3.2.3, for dot-product softmax and causal masking. Defined by this work in Proposition 4, the scores with linear key bias.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Each exponent adds c times the one-based key position to the scaled inner product. The numerator uses i+1 and the inclusive prefix denominator uses j+1. Both β and c range over ℝ."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rasmussen and Williams, Gaussian Processes for Machine Learning, MIT Press, §4.2.1, squared exponential covariance. This work uses K in “Setting on a convex set” and at the start of the proof.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The function returns exp(−(β/2)‖x−y‖²) for two Euclidean vectors and a real β. The formula places no sign condition on β."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.distTotal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on a convex set”, the definition of Tₙ for squared-distance scores.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum takes gaussKernel β (q i) (k i) divided by the sum of gaussKernel β (q i) (k j) over j ≤ i for each i. Its arguments are arbitrary vector families."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.distValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on a convex set”, the range of Tₙ defining Sₙ(X).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This set contains exactly the values distTotal β q k for families q and k whose entries all belong to X. The set X is a parameter without further hypotheses."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.distMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on a convex set”, Sₙ(X) in Theorem 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is the real supremum of distValues β X n. The definition accepts an arbitrary set X and does not require a maximizing pair."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.tiedDistValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on a convex set”, the range defining Sₙ^=(X).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each value has the form distTotal β k k for a single family k with k i in X at every index i. No distinctness condition is imposed."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.tiedDistMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in “Setting on a convex set”, Sₙ^=(X) in Theorem 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This takes sSup in ℝ of tiedDistValues β X n, without a nonemptiness hypothesis on X."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.energy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for the Gaussian energy. This work writes the double integral in “Setting on a convex set” and I(μ) in Step 3 of the proof.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the iterated integral of gaussKernel β x y, first in y and then in x against the same measure μ. The definition assumes neither probability nor integrability. A nonintegrable real integrand gives zero at that integration step."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.energyValues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for the Gaussian energy minimization domain. This work specifies the probabilities in “Setting on a convex set” and Step 3 of the proof.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A real e belongs exactly when e = energy β μ for an ambient probability measure μ with μ(Xᶜ) = 0. The condition does not impose a finite support size."
+    },
+    {
+      "decl": "CausalAttentionLookupCapacityLogLaw.minEnergy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Tyagi, Retrieval Capacity of Softmax Attention, Zenodo, DOI 10.5281/zenodo.25639005, Theorem 2.1 and Proposition 2.2, for minimum Gaussian energy. This work defines E(X) in “Setting on a convex set” and uses it in Theorem 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression is the real infimum of energyValues β X. It carries no hypotheses on X or β and does not assert attainment or strict positivity."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.Phi",
+      "kind": "junk_value_api",
+      "justification": "The outer integrand is continuous by continuous_sphereMean for d ≥ 1. The compact sphere with its probability law gives integrability by integrable_of_continuous, as used in Phi_mem."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additiveConst",
+      "kind": "division_operator",
+      "justification": "The dimension is cast to ℝ before division by the fixed nonzero real 4."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "kind": "division_operator",
+      "justification": "The coordinate angle uses real multiplication and division after converting the index. The divisor is 149, so the arc includes both 0 and 4."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "kind": "junk_value_api",
+      "justification": "The sole logarithm is Real.log 150 with strictly positive argument, enclosed by log_mem."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+      "kind": "nat_truncating_sub",
+      "justification": "Both absolute errors subtract real numerals from real quantities. The auxiliary index difference in causalTotal_arc has m ≤ i before Nat.cast_sub."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.biasedTotal",
+      "kind": "division_operator",
+      "justification": "Every prefix contains i. The corresponding exponential remains strictly positive for every real bias, giving a positive row sum. At length zero there are no ratios."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.capacityConst",
+      "kind": "division_operator",
+      "justification": "Phi_pos proves the denominator positive for d ≥ 1 and β ≥ 0, covering every claimed use including the planar example."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causalMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_causalMax realizes the supremum on a nonempty compact product of unit spheres for d ≥ 1, using continuous_causalTotal."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causalTotal",
+      "kind": "division_operator",
+      "justification": "Finset.Iic i contains i. Real.exp_pos makes this term and hence the prefix sum positive, as in continuous_causalTotal. An empty sequence contributes no row."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "kind": "division_operator",
+      "justification": "sphereMean_mem bounds the unit-vector denominator below by exp(−β). capacityConst_pos and n ≥ 2 eventually give C log n > 0. Totalized ratios at 0 and 1 do not affect convergence."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "kind": "junk_value_api",
+      "justification": "The finite estimates require n ≥ 1. The limit uses the positive tail of the natural logarithm, via tendsto_div_log and sphere_asymptotics."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The error subtracts C log n in ℝ. The tied lower bound subtracts a real B from a real product, so a negative lower bound is allowed."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "kind": "division_operator",
+      "justification": "The strict upper bound on ε gives 1−ε > 0 in both quotients. The numerator C is positive by capacityConst_pos."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "kind": "junk_value_api",
+      "justification": "The length is at least one and 2C/(1−ε) is strictly positive, so both logarithms have positive arguments."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "The threshold and both denominators use real 1−ε. The difference of the real logarithm and 1 is also real and may have either sign."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "kind": "division_operator",
+      "justification": "minEnergy_pos applies to the nonempty compact X and β > 0, so the common divisor of both center terms is positive."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "kind": "junk_value_api",
+      "justification": "Both absolute error estimates are quantified over n ≥ 1. At n = 1 the logarithm is zero and is in the numerator."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+      "kind": "nat_truncating_sub",
+      "justification": "Both errors use subtraction in ℝ before absolute value, preserving deviations below log(n)/E as well as above it."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "kind": "division_operator",
+      "justification": "The theorem proves 0 < minEnergy β X via minEnergy_pos. Both energy divisions are real, and the dimension term uses the real divisor 4."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+      "kind": "junk_value_api",
+      "justification": "Length n is positive and 1+nE > 0 by the positive minimum. Compactness makes Metric.diam X a finite diameter."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.distMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_distMax uses continuous_distTotal on two copies of the nonempty compact space of families in X. This proves attainment and boundedness."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.distTotal",
+      "kind": "division_operator",
+      "justification": "gaussKernel_pos applies to every entry, and the prefix contains the diagonal. The same denominator check appears in continuous_distTotal."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.energy",
+      "kind": "junk_value_api",
+      "justification": "For β > 0 and a probability measure the Gaussian is continuous and bounded by one. integrable_gaussKernel and integrable_potential justify both integrals, and energy_eq_prod supplies the product form."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+      "kind": "division_operator",
+      "justification": "The exponent contains real β divided by 2. This divisor cannot vanish."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference x−y is subtraction in the real Euclidean vector space before taking the squared norm. There is no subtraction of indices."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.key_biases",
+      "kind": "division_operator",
+      "justification": "For c > 0 the quantity exp(c)−1 is positive, so the outer denominator exceeds one. This holds eventually at positive infinity. The assigned quotient at c = 0 affects neither assertion."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.key_biases",
+      "kind": "nat_truncating_sub",
+      "justification": "Real.exp c has type ℝ, so exp(c)−1 is a real difference throughout the inequalities and the limit."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.minEnergy",
+      "kind": "junk_value_api",
+      "justification": "isLeast_minEnergy identifies the admissible energies with the continuous image of probabilities on compact X. A Dirac mass witnesses nonemptiness, and the attained least value is positive by minEnergy_pos."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphereMean",
+      "kind": "junk_value_api",
+      "justification": "For fixed x the inner exponential is continuous on the compact sphere. integrable_of_continuous gives integrability for d ≥ 1, and sphereMean_mem gives the unit-vector bounds."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "kind": "division_operator",
+      "justification": "Both logarithmic divisors are strictly positive for n ≥ 2. The limits are atTop, so Lean’s zero quotients at n = 0 and 1 are immaterial."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "kind": "junk_value_api",
+      "justification": "The finite errors involve log n only for n ≥ 1. tendsto_log_nat ensures eventual positivity for both ratio limits."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+      "kind": "nat_truncating_sub",
+      "justification": "The two differences inside absolute values subtract a real multiple of log n from real suprema. No negative error is truncated."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "kind": "division_operator",
+      "justification": "capacityConst_pos supplies a positive divisor C. The cast of n precedes division, preserving the fractional value of n/C."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+      "kind": "junk_value_api",
+      "justification": "The hypotheses give n ≥ 1 and C > 0, hence 1+n/C > 0. The bound on ball queries uses the same positive n."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.tiedDistMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_tiedDistMax obtains an attaining family from the nonempty compact product of X by continuity along the diagonal."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.tiedMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_tiedMax uses a nonempty unit sphere for d ≥ 1 and continuity of the tied objective on its compact finite power."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.uniformSphere",
+      "kind": "division_operator",
+      "justification": "uniformSphere_univ proves that the surface mass is finite and nonzero for d ≥ 1. Its ENNReal inverse normalizes the measure to mass one. No spherical claim needs d = 0."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_unmaskedMax uses continuous_unmaskedTotal and compact nonempty products of unit spheres. Even length zero has an empty pair yielding zero."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedTotal",
+      "kind": "division_operator",
+      "justification": "The sum over all indices contains the positive exponential at the query index, as checked by continuous_unmaskedTotal. Length zero contributes an empty sum."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+      "kind": "division_operator",
+      "justification": "C is positive by capacityConst_pos. For n ≥ 1 the real denominator 1+(n−1)/C is at least one, including at the endpoint."
+    },
+    {
+      "declaration": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+      "kind": "nat_truncating_sub",
+      "justification": "The cast of n to ℝ occurs before subtracting 1 in the lower bound, as shown by the typed statement."
+    }
+  ]
+}

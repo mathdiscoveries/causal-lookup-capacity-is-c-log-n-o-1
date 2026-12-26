@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+  description: "In a causally masked softmax attention head, query i sees only keys 1, ..., i and should put its weight on key i. Queries and keys are unit vectors in dimension d>=2, and beta>0 is the inverse temperature. Lean proves that the largest total correct weight over n>=1 lookups is C log n + O(1) for fixed d and beta, where C is exp(beta) divided by the average of exp(beta<x,y>) over a uniform unit vector y, for any unit vector x. Without a mask, C is the least upper bound of the total over all n. Reordering the keys or choosing queries different from the keys does not improve C. For squared-distance scores -(beta/2)|x-y|^2 with queries and keys in a nonempty compact convex set, the largest total is log(n)/E + O(1), where E is the least double integral of exp(-(beta/2)|x-y|^2) over Borel probability measures on the set. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/causal-lookup-capacity-is-c-log-n-o-1"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.PR", "math.CA"]
+  msc2020: ["68T07", "31C15", "60E15"]
+
+sources:
+  - title: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25667924"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25667924"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/causal-lookup-capacity-is-c-log-n-o-1."
+  - title: "Sharp Support and Memory Bounds for Weighted Softmax Attention"
+    id: "https://doi.org/10.5281/zenodo.25131000"
+    type: paper
+    location: "Version 1.1, Section 3.1 and Proposition 4"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "A head without a mask. Section 3.1 bounds the total by C for unit keys with any positive weights, and it already moves the query until its midpoint with the key is a unit vector. That bound is proved here again, for keys of equal weight, in unmasked_capacity and causal_lookup_log_law. The step that moves the query is used in the lemmas exists_lift and weight_le_lift, and through them also under a causal mask, in sphere_bounds. Proposition 4 gives the total on a compact convex set as the reciprocal of a least energy. No causal mask. This is version 1.1. Version 1.0 is doi:10.5281/zenodo.25112268, which the search log and fidelity.json cite. The record gives the author only as Anonymous."
+  - title: "The Memory Cost of Reliable Multi-Query Recall"
+    id: "https://doi.org/10.5281/zenodo.25261502"
+    type: paper
+    location: "Zenodo record"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bits per record that recall needs over long sessions. Known here from its abstract only. The record gives the author only as Anonymous."
+  - title: "Causal Optimal-Transport Attention: Positional Priors and Length Extrapolation"
+    authors:
+      - "Ming Lian"
+    id: "https://arxiv.org/abs/2611.01472"
+    type: paper
+    location: "Theorem 5 and Lemma 13"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "For bounded scores a bound on each causal softmax weight. Its sum gives the order log n, with a constant that is not C and without a lower bound. Lemma 13 covers biases that decrease at least linearly with the distance. For the linear bias c j alone, key_biases proves independently, also with a geometric series, that for beta > 0 the total of any fixed unit queries and unit keys tends to n as c tends to infinity."
+  - title: "Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks"
+    authors:
+      - "Niles Yang"
+    id: "https://arxiv.org/abs/2611.40895"
+    type: paper
+    location: "Full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Random Gaussian tokens under full and causal masks. No largest total over all queries and keys."
+  - title: "Attention Sinks at Long Context: One Log-N Law for Retrieval and Abstention"
+    authors:
+      - "Neil D. B. Bruce"
+    id: "https://doi.org/10.5281/zenodo.23541963"
+    type: paper
+    location: "Theorem 4 and Proposition 7"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "With bounded scores, the number of distractors up to which one head can both retrieve and abstain. The logarithm is a score margin, not a number of lookups. Proposition 7 bounds the expected weight on a null option from below, for random background scores. The lower bounds in sphere_bounds, convex_bounds and unmasked_capacity change its setting: every query equals its key, that key takes the place of the null, and the bound holds for some choice of keys. They would follow from Proposition 7 with keys drawn independently from the uniform law on the sphere, or from a measure of least energy on the convex set. The source does not state them. Lean proves them directly, with greedy keys."
+  - title: "Nonstochastic Multi-Armed Bandits with Graph-Structured Feedback"
+    authors:
+      - "Noga Alon"
+      - "Nicolò Cesa-Bianchi"
+      - "Claudio Gentile"
+      - "Shie Mannor"
+      - "Yishay Mansour"
+      - "Ohad Shamir"
+    id: "https://arxiv.org/abs/1409.8428"
+    type: paper
+    location: "Lemma 13"
+    relationship: background
+    author_endorsement: n/a
+    note: "A logarithmic bound for the sum of 1/(1 + in-degree) over a directed graph, with twice its independence number as the constant."
+  - title: "On the Minimax Regret for Online Learning with Feedback Graphs"
+    authors:
+      - "Khaled Eldowa"
+      - "Emmanuel Esposito"
+      - "Tommaso Cesari"
+      - "Nicolò Cesa-Bianchi"
+    id: "https://arxiv.org/abs/2305.15383"
+    type: paper
+    location: "Lemma 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "A bound for undirected graphs by the independence number. It has no order of the vertices."
+  - title: "Attention under Bounded Key-Query Similarity: Space Complexity and Transformer Anisotropy"
+    authors:
+      - "Justin Y. Chen"
+      - "Ying Feng"
+      - "Piotr Indyk"
+      - "Michael Kapralov"
+      - "Ekaterina Kochetkova"
+      - "Boris Prokhorov"
+    id: "https://arxiv.org/abs/2610.35020"
+    type: paper
+    location: "Lemma 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Total sensitivity relative to the full set of keys, not to the keys before a position."
+  - title: "The risk of KV cache compression"
+    authors:
+      - "Lukas Haverbeck"
+      - "Carmen Amo Alonso"
+      - "Andres Felipe Posada-Moreno"
+      - "Sebastian Trimpe"
+      - "Marco Pavone"
+    id: "https://arxiv.org/abs/2607.01520"
+    type: paper
+    location: "Section 5.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compression risk under a causal mask. No count of lookups."
+  - title: "Intrinsic Interaction Geometry Controls the Low-Rank Complexity of Softmax Attention"
+    authors:
+      - "Yuhe Sui"
+      - "Jianing Zhang"
+      - "Yingzhi Tang"
+    id: "https://arxiv.org/abs/2608.28150"
+    type: paper
+    location: "Open questions, item 5"
+    relationship: background
+    author_endorsement: n/a
+    note: "Names a theorem for causal masks as an open question about low-rank complexity."
+  - title: "A Capacity-Based Rationale for Multi-Head Attention"
+    authors:
+      - "Micah Adler"
+    id: "https://arxiv.org/abs/2509.22840"
+    type: paper
+    location: "arXiv:2509.22840"
+    relationship: background
+    author_endorsement: n/a
+    note: "Total key dimension that attention needs to encode a graph. Known here from its abstract only."
+  - title: "The infinite divisibility of the von Mises-Fisher distribution for all values of the parameter in all dimensions"
+    authors:
+      - "J. T. Kent"
+    id: "https://doi.org/10.1112/plms/s3-35.2.359"
+    type: paper
+    location: "Proceedings of the London Mathematical Society s3-35 (1977), 359-384"
+    relationship: background
+    author_endorsement: n/a
+    note: "A possible tool for a kernel square root on the sphere. The proof does not use it. The article was not opened."
+  - title: "Maximizing Diversity in Biology and Beyond"
+    authors:
+      - "Tom Leinster"
+      - "Mark W. Meckes"
+    id: "https://arxiv.org/abs/1512.06314"
+    type: paper
+    location: "Theorem 6.1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Symmetric similarity matrices. For a head without a mask on finitely many keys, with every query equal to its key, it bounds the total by the reciprocal of the least energy on these keys. For unit keys that is at most C. The bound by C is proved here by another argument in unmasked_capacity, for d >= 2, beta > 0 and n >= 1, also for unit queries different from the keys."
+  - title: "The maximum entropy of a metric space"
+    authors:
+      - "Tom Leinster"
+      - "Emily Roff"
+    id: "https://arxiv.org/abs/1908.11184"
+    type: paper
+    location: "Theorem 7.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Relevant to a head without a mask when every query equals its key."
+  - title: "Retrieval Capacity of Softmax Attention"
+    authors:
+      - "Kunal Tyagi"
+    id: "https://doi.org/10.5281/zenodo.25639005"
+    type: paper
+    location: "Theorem 2.1 and Proposition 2.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "The total for a head without a mask as the reciprocal of a Gaussian energy on compact convex sets. No causal mask. The Zenodo record gives the name Jay Tyagi."
+  - title: "Online learning with noisy side observations"
+    authors:
+      - "Tomáš Kocák"
+      - "Gergely Neu"
+      - "Michal Valko"
+    id: "https://arxiv.org/abs/2604.13740"
+    type: paper
+    location: "Lemma 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounds for sums over directed graphs, with a factor 2 and an independence number in place of C."
+  - title: "Near-Optimal First-Order Regret for Bandits with Feedback Graphs"
+    authors:
+      - "Mengxiao Zhang"
+      - "Yuheng Zhang"
+      - "Haipeng Luo"
+      - "Paul Mineiro"
+    id: "https://arxiv.org/abs/2610.40861"
+    type: paper
+    location: "Lemma 2.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "A graph bound of the same kind, with twice the independence number."
+  - title: "Spectral Degeneration of Self-Attention under Isotropic Score Geometry"
+    authors:
+      - "Mengda Li"
+      - "Jianfeng Yao"
+    id: "https://arxiv.org/abs/2611.02778"
+    type: paper
+    location: "Theorem 3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Causal attention with a diagonal score matrix, where the total is exp(beta) log n + O(1). It does not treat scores from unit queries and keys."
+  - title: "Finite-Horizon Observability and Streaming Complexity of Softmax Attention"
+    authors:
+      - "Jun He"
+      - "Deying Yu"
+    id: "https://arxiv.org/abs/2612.10650"
+    type: paper
+    location: "Corollary 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Streaming approximation of softmax attention over a fixed dictionary of keys. No total of correct weights."
+  - title: "Towards Tight Bounds for Streaming Attention"
+    authors:
+      - "Justin Y. Chen"
+      - "Ying Feng"
+      - "Piotr Indyk"
+      - "Michael Kapralov"
+      - "Ekaterina Kochetkova"
+      - "Boris Prokhorov"
+    id: "https://arxiv.org/abs/2606.07205"
+    type: paper
+    location: "arXiv:2606.07205"
+    relationship: background
+    author_endorsement: n/a
+    note: "Space bounds for streaming kernel density estimation and streaming attention. No total of correct weights."
+  - title: "Sharp Lipschitz Constants for Full and Causal Self-Attention"
+    authors:
+      - "Mohamed Ben Ammar Chraiti"
+    id: "https://doi.org/10.33774/coe-2026-brl0g"
+    type: paper
+    location: "Theorem 6.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lipschitz constants of causal self-attention as sums over positions that grow like log N. No largest total of correct weights."
+
+verification:
+  status: "verified"
+  compared_theorems: 10
+  exact_claims: 10
+  total_claims: 10
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Sharp logarithmic law for own-key weight in causally masked attention with unit-norm queries and keys"
+    id: "Sharp logarithmic law for own-key weight in causally masked attention with unit-norm queries and keys (not published)"
+    relationship: adapts
+    note: "A package by the same author. It also proves a law C log n + O(1) for unit queries and keys, with other additive terms. The modules Gauss, SphereMoments, SphereExp and SphereLaw of the present package are adapted from it. The least upper bound without a mask, compact convex sets, key biases and the example with n = 150 are proved here only."
+
+status:
+  scope: "All 10 compared theorems, which cover the 10 claims of the finding, except that the limit of the lower bound in unmasked_capacity as n tends to infinity is proved by the library theorem tendsto_unmasked_lower, which is not compared. No theorem assumes a cited result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of every public theorem of the library."
+      prompting_notes: "The same model wrote the statements and the proofs."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Lean counts positions from 0. The average Phi is taken over both unit vectors, and sphere_mean_constant proves for d >= 2 and beta > 0 that the average over one of them gives the same value. The largest totals are defined as suprema and the least energy as an infimum. The compared theorems prove that they are attained, for d >= 2, beta > 0 and n >= 1 on the sphere, and for beta > 0, n >= 1 and nonempty compact convex sets."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CausalAttentionLookupCapacityLogLaw"
+  theorems:
+    - name: "causal_lookup_log_law"
+      informal: "For d >= 2 and beta > 0: C = exp(beta) divided by the average of exp(beta<x,y>) over a uniform unit vector y, for every unit vector x. Without a mask, C is the least upper bound of the totals over all n and all unit queries and keys, and the largest total for n lookups tends to C as n tends to infinity. With a causal mask there is a number B, which may depend on d and beta, such that for every n >= 1 the largest total S_n over unit queries and unit keys is attained and |S_n - C log n| <= B, every choice of unit queries and unit keys has T(q,k) <= C log n + B, also after any reordering of the keys, and some unit keys k have T(k,k) >= C log n - B. Moreover S_n/(C log n) tends to 1. Here T(q,k) is the total correct weight of a causally masked softmax head with n queries and n keys in dimension d and scores beta<q_i,k_j>, and C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors."
+    - name: "sphere_mean_constant"
+      informal: "For d >= 2, beta > 0 and every unit vector x, the average of exp(beta<x,y>) over a uniform unit vector y is the same number Phi."
+    - name: "unmasked_capacity"
+      informal: "For d >= 2, beta > 0 and n >= 1, in a softmax head without a mask, the largest total correct weight for n unit queries and n unit keys is attained and is at most C, and some unit keys with every query equal to its key have a total of at least n/(1+(n-1)/C). Here C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors."
+    - name: "sphere_bounds"
+      informal: "For d >= 2, beta > 0 and n >= 1: the largest total S_n over unit queries and unit keys and the largest total S_n^= over unit keys with every query equal to its key are attained, and C log(1+n/C) <= S_n^= <= S_n <= C log n + 1 + C(2 beta + d/4). The last bound also holds for T(q,k) with all queries of norm at most 1 and unit keys. Here T(q,k) is the total correct weight of a causally masked softmax head with n queries and n keys in dimension d and scores beta<q_i,k_j>, and C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors."
+    - name: "sphere_asymptotics"
+      informal: "For fixed d >= 2 and beta > 0, S_n/log n and S_n^=/log n tend to C as n tends to infinity, and one number B bounds both |S_n - C log n| and |S_n^= - C log n| for all n >= 1. S_n is the largest T(q,k) over unit queries and unit keys, and S_n^= is the largest T(k,k) over unit keys. Here T(q,k) is the total correct weight of a causally masked softmax head with n queries and n keys in dimension d and scores beta<q_i,k_j>, and C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors."
+    - name: "convex_bounds"
+      informal: "Let X be a nonempty compact convex subset of R^d with diameter D, beta > 0 and n >= 1. The least energy E, the minimum of the double integral of exp(-(beta/2)|x-y|^2) over Borel probability measures on X, is attained and positive. For a causally masked head with scores -(beta/2)|q_i-k_j|^2, the largest total S_n(X) over n queries and n keys in X and the largest total S_n^=(X) with every query equal to its key are attained, and log(1+nE)/E <= S_n^=(X) <= S_n(X) <= (log n + beta D^2 + d/4)/E + 1."
+    - name: "convex_asymptotics"
+      informal: "For a fixed nonempty compact convex subset X of R^d and fixed beta > 0, one number B bounds both |S_n(X) - log(n)/E| and |S_n^=(X) - log(n)/E| for all n >= 1. Here E is the minimum of the double integral of exp(-(beta/2)|x-y|^2) over Borel probability measures on X, S_n(X) is the largest total correct weight of a causally masked head with scores -(beta/2)|q_i-k_j|^2 over n queries and n keys in X, and S_n^=(X) is the largest one when every query equals its key."
+    - name: "context_length_limit"
+      informal: "Let d >= 2, beta > 0, n >= 1 and 0 <= eps < 1. If unit queries and unit keys have T(q,k) >= (1-eps) n, then (1-eps) n <= C log n + B and n <= 2a(log(2a)-1) + 2b, where B = 1 + C(2 beta + d/4), a = C/(1-eps) and b = B/(1-eps). Here T(q,k) is the total correct weight of a causally masked softmax head with n queries and n keys in dimension d and scores beta<q_i,k_j>, and C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors."
+    - name: "key_biases"
+      informal: "Let beta > 0, let n and d be any natural numbers, and let the scores of a causally masked head be beta<q_i,k_j> + c j for positions j = 1, ..., n. For every c > 0 and all unit queries and unit keys the total lies between n/(1+exp(2 beta)/(exp(c)-1)) and n. The lower bound tends to n as c tends to infinity, and so does the total for any fixed unit queries and unit keys."
+    - name: "additive_term_one_fails"
+      informal: "For d = 2, beta = 20 and n = 150, the unit keys at the angles 4i/149, i = 0, ..., 149, with each unit query one radian ahead of its key, have a causally masked total that differs from 57.092 by less than 0.001. The number 1 + C log n differs from 56.810 by less than 0.001 and is less than the total. Here C is exp(20) divided by the average of exp(20<x,y>) over uniform unit vectors of the plane."

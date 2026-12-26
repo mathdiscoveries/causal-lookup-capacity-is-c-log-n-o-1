@@ -1,0 +1,292 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "998a43c8e0104a15095458fab5d9bdf945d1015dcded7616a0197e395c82c7c1",
+    "lake-manifest.json": "ef63945ce0d121e024c9d40b0ea395d9914594e680fa30c77b83a1cd0c8b5ecf",
+    "lakefile.toml": "9134da60e6ad4183216f6fe7eed4e06969fe10e35d6df5e49b6ddb5d5b25b185",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "ca2a28292d694a082f8f02ee6476cdc46b16bb7415602eb8e1eb769d5022a508",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.Phi",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.additiveConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.biasedTotal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.capacityConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.causalMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.causalTotal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.context_length_limit",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.convex_asymptotics",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.convex_bounds",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.distMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.distTotal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.energy",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.gaussKernel",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.key_biases",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.minEnergy",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.sphereMean",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.sphere_bounds",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.tiedDistMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.tiedMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.uniformSphere",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.unmaskedTotal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalAttentionLookupCapacityLogLaw.unmasked_capacity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails": "True",
+      "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β), True",
+      "CausalAttentionLookupCapacityLogLaw.context_length_limit": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β) (n : ℕ) (_ : 1 ≤ n) (q : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (k : Fin n → CausalAttentionLookupCapacityLogLaw.Vec d) (_ : ∀ (i : Fin n), ‖q i‖ = 1) (_ : ∀ (i : Fin n), ‖k i‖ = 1) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1) (_ : (1 - ε) * ↑n ≤ CausalAttentionLookupCapacityLogLaw.causalTotal β q k), True",
+      "CausalAttentionLookupCapacityLogLaw.convex_asymptotics": "∃ (d : ℕ) (β : ℝ) (_ : 0 < β) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (_ : X.Nonempty) (_ : IsCompact X) (_ : Convex ℝ X), True",
+      "CausalAttentionLookupCapacityLogLaw.convex_bounds": "∃ (d : ℕ) (β : ℝ) (_ : 0 < β) (X : Set (CausalAttentionLookupCapacityLogLaw.Vec d)) (_ : X.Nonempty) (_ : IsCompact X) (_ : Convex ℝ X) (n : ℕ) (_ : 1 ≤ n), True",
+      "CausalAttentionLookupCapacityLogLaw.key_biases": "∃ (d : ℕ) (β : ℝ) (_ : 0 < β) (n : ℕ), True",
+      "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β), True",
+      "CausalAttentionLookupCapacityLogLaw.sphere_bounds": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β) (n : ℕ) (_ : 1 ≤ n), True",
+      "CausalAttentionLookupCapacityLogLaw.sphere_mean_constant": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β) (x : CausalAttentionLookupCapacityLogLaw.Vec d) (_ : ‖x‖ = 1), True",
+      "CausalAttentionLookupCapacityLogLaw.unmasked_capacity": "∃ (d : ℕ) (_ : 2 ≤ d) (β : ℝ) (_ : 0 < β) (n : ℕ) (_ : 1 ≤ n), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "CausalAttentionLookupCapacityLogLaw.additive_term_one_fails": "a1a4a01f18a18081964e201097180c8a12a60db0b614d4bccdd91498e4227154",
+      "CausalAttentionLookupCapacityLogLaw.causal_lookup_log_law": "686c5c2a4a4376c6019b65c24018da9636f70a18b4d3a08d180f21e794bac557",
+      "CausalAttentionLookupCapacityLogLaw.context_length_limit": "a3a039b7b5d5e81f31ab9aa66753ce0ff60fe583579fcd00df0b42feb27ddaf9",
+      "CausalAttentionLookupCapacityLogLaw.convex_asymptotics": "c6da0caaf816715b37407d05ef5a7e7104a3681639eb9e821a5d73fbda793b13",
+      "CausalAttentionLookupCapacityLogLaw.convex_bounds": "43ee471d3793a8b22e51666b9a192c3604275ee2731d9ab0a3264aaac39e5f67",
+      "CausalAttentionLookupCapacityLogLaw.key_biases": "e4a8d04d6f2798a40662e0cef28f1a6553ba61df37b9920def1cad638a217dae",
+      "CausalAttentionLookupCapacityLogLaw.sphere_asymptotics": "fee98efe83c5da4ea340d436e643426d42b8e5c7b1f825f5d041a6218d9bf98c",
+      "CausalAttentionLookupCapacityLogLaw.sphere_bounds": "bb54c9c685cef2068be971e469b2ee0f54c11f62589a544ebba96dcc735b8e68",
+      "CausalAttentionLookupCapacityLogLaw.sphere_mean_constant": "85cace68f0ccbcfeb4da6a4a091671ce1032b0f2422be359a407646309ab6613",
+      "CausalAttentionLookupCapacityLogLaw.unmasked_capacity": "2a0185ec8c51a3225e494ec3c3e16fd3d75080f93cf2bc94d8214afcd7d4f569"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "CausalAttentionLookupCapacityLogLaw"
+}
