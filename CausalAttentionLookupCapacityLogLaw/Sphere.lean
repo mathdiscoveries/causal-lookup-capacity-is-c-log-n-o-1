@@ -165,7 +165,8 @@ theorem exists_lift {q k : Vec d} (hq : ‖q‖ ≤ 1) (hk : ‖k‖ = 1) : ∃ 
   rw [mid, h4, norm_smul, h3]
   norm_num
 
-/-- Moving the query towards its own unit key does not lower its weight on that key. -/
+/-- Adding a nonnegative multiple of its own unit key to the query does not lower its weight on that key
+when all keys are unit vectors. -/
 theorem weight_le_lift {ι : Type*} (hβ : 0 < β) (q : Vec d) {k : ι → Vec d} (hk : ∀ i, ‖k i‖ = 1) {J : Finset ι}
     {i : ι} (hi : i ∈ J) {l : ℝ} (hl : 0 ≤ l) :
     Real.exp (β * inner ℝ q (k i)) / ∑ j ∈ J, Real.exp (β * inner ℝ q (k j))

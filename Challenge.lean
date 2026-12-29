@@ -38,7 +38,8 @@ is `C = C_d(β) = e^β / Φ_d(β)`, where `Φ_d(β)` is the average of `e^{β⟨
   Here every `d` and `n` is allowed.
 * `additive_term_one_fails`: an example with `d = 2`, `β = 20`, `n = 150` and a total above `1 + C log n`.
 
-In the comments positions are counted from `1`. In Lean they are elements of `Fin n`, counted from `0`.
+In the comments positions are counted from `1` except in the 150-key example, which explicitly starts at `0`.
+In Lean they are elements of `Fin n`, counted from `0`.
 
 The proofs in this file are placeholders.
 -/

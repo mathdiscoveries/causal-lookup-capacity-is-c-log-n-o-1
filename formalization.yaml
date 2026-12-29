@@ -44,9 +44,9 @@ sources:
     id: "https://arxiv.org/abs/2611.01472"
     type: paper
     location: "Theorem 5 and Lemma 13"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: n/a
-    note: "For bounded scores a bound on each causal softmax weight. Its sum gives the order log n, with a constant that is not C and without a lower bound. Lemma 13 covers biases that decrease at least linearly with the distance. For the linear bias c j alone, key_biases proves independently, also with a geometric series, that for beta > 0 the total of any fixed unit queries and unit keys tends to n as c tends to infinity."
+    note: "For scores in [-β, β] with β > 0, Theorem 5 at ρ = 0 bounds each causal softmax weight in row i by e^{2β}/i. Summing the diagonal gives an upper bound of order log n. For unit queries and keys in dimension d ≥ 2 with scores β⟨q_i,k_j⟩, sphere_bounds and causal_lookup_log_law use a potential argument to sharpen the leading coefficient to C, giving an upper bound C log n + O(1) for n ≥ 1 at fixed d and β > 0. Lemma 13 bounds the weight on distant keys for biases that decrease at least linearly with distance. For any natural d and n, unit queries and keys, β > 0 and c > 0, key_biases adapts the geometric series argument of Lemma 13 to scores β⟨q_i,k_j⟩ + c j. It bounds the total between n / (1 + e^{2β}/(e^c - 1)) and n. For fixed queries and keys, both the lower bound and the total tend to n as c → ∞."
   - title: "Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks"
     authors:
       - "Niles Yang"

@@ -129,8 +129,8 @@ On the sphere E = 1/C_d(beta), which gives C_d(beta) log(1+n/C_d(beta)).
 ## Step 5. Conclusions
 
 Steps 2 and 4 prove the inequalities of Theorem 1, and Steps 3 and 4 prove those of Theorem 2. (The constraint q_i = k_i only shrinks the set of
-configurations, which gives the middle inequalities.) Moreover log(1+nE)/E >= (log n + log E)/E, so the lower and upper bounds differ
-by a quantity independent of n. The limits and the O(1) statements follow. QED
+configurations, which gives the middle inequalities.) Moreover log(1+nE)/E >= (log n + log E)/E, so the difference between the stated
+upper and lower bounds is bounded independently of n. The limits and the O(1) statements follow. QED
 
 **Corollary 3.** The first inequality is Theorem 1. Dividing by 1-eps gives n <= a log n + b. The tangent line of log at 2a gives
 log n <= n/(2a) + log(2a) - 1, so n <= n/2 + a(log(2a)-1) + b. Rearranging gives the stated bound. QED

@@ -235,7 +235,7 @@ theorem measurable_dir (e : Vec d) : Measurable (dir e) := by
   unfold dir
   exact Measurable.ite (measurableSet_singleton 0) measurable_const (by fun_prop)
 
-/-- Rotation invariance of the random direction, through the reflection that exchanges the two unit vectors. -/
+/-- Rotation invariance of the random direction, through the reflection that exchanges the two vectors of equal norm. -/
 theorem integral_dir_eq (hd : 1 ≤ d) (e : Vec d) {v w : Vec d} (h : ‖v‖ = ‖w‖) (f : ℝ → ℝ) :
     ∫ y, f (inner ℝ v (dir e y)) ∂gaussW d = ∫ y, f (inner ℝ w (dir e y)) ∂gaussW d := by
   have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩

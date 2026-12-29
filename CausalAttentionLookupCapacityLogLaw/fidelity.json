@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "stat-ml",
-  "sources_sha256": "b21a88447a4e32f3c3ed7a135f2db3b0f650607c6e935c041b60f84e7aec8932",
+  "sources_sha256": "9f1ee3b31f37c90bfccf50b82d441aa486e55e4eaa38f597138976e6e653fd0b",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -614,5 +614,6 @@
       "kind": "nat_truncating_sub",
       "justification": "The cast of n to ℝ occurs before subtracting 1 in the lower bound, as shown by the typed statement."
     }
-  ]
+  ],
+  "shipped_source_files": 22
 }
