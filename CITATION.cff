@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+title: "Causal lookup capacity is C log n + O(1)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

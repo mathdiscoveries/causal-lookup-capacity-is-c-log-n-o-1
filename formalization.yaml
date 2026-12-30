@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+  name: "Causal lookup capacity is C log n + O(1)"
   description: "In a causally masked softmax attention head, query i sees only keys 1, ..., i and should put its weight on key i. Queries and keys are unit vectors in dimension d>=2, and beta>0 is the inverse temperature. Lean proves that the largest total correct weight over n>=1 lookups is C log n + O(1) for fixed d and beta, where C is exp(beta) divided by the average of exp(beta<x,y>) over a uniform unit vector y, for any unit vector x. Without a mask, C is the least upper bound of the total over all n. Reordering the keys or choosing queries different from the keys does not improve C. For squared-distance scores -(beta/2)|x-y|^2 with queries and keys in a nonempty compact convex set, the largest total is log(n)/E + O(1), where E is the least double integral of exp(-(beta/2)|x-y|^2) over Borel probability measures on the set. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/causal-lookup-capacity-is-c-log-n-o-1"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["68T07", "31C15", "60E15"]
 
 sources:
-  - title: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+  - title: "Causal lookup capacity is C log n + O(1)"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25667924"

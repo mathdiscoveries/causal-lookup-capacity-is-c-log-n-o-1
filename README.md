@@ -1,4 +1,4 @@
-# A causal mask raises the lookup capacity of a normalized attention head by a factor log n (Lean 4)
+# Causal lookup capacity is C log n + O(1) (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
