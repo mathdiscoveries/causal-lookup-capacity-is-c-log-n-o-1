@@ -128,6 +128,11 @@ On the sphere E = 1/C_d(beta), which gives C_d(beta) log(1+n/C_d(beta)).
 
 ## Step 5. Conclusions
 
+**The maxima exist.** Fix n >= 1. Each weight A_ii is a quotient of continuous functions of the queries and keys, and its denominator is a sum
+of exponentials, hence positive. So T_n is continuous. In the definitions of S_n(d,beta) and S_n(X) the 2n-tuple (q_1,...,q_n,k_1,...,k_n) ranges
+over a product of 2n copies of S^{d-1} or of X. When q_i = k_i is imposed for every i, T_n is a continuous function of (k_1,...,k_n), which ranges
+over a product of n copies. These products are nonempty and compact, so the maxima S_n(d,beta), S_n^=(d,beta), S_n(X) and S_n^=(X) are attained.
+
 Steps 2 and 4 prove the inequalities of Theorem 1, and Steps 3 and 4 prove those of Theorem 2. (The constraint q_i = k_i only shrinks the set of
 configurations, which gives the middle inequalities.) Moreover log(1+nE)/E >= (log n + log E)/E, so the difference between the stated
 upper and lower bounds is bounded independently of n. The limits and the O(1) statements follow. QED
