@@ -134,8 +134,9 @@ over a product of 2n copies of S^{d-1} or of X. When q_i = k_i is imposed for ev
 over a product of n copies. These products are nonempty and compact, so the maxima S_n(d,beta), S_n^=(d,beta), S_n(X) and S_n^=(X) are attained.
 
 Steps 2 and 4 prove the inequalities of Theorem 1, and Steps 3 and 4 prove those of Theorem 2. (The constraint q_i = k_i only shrinks the set of
-configurations, which gives the middle inequalities.) Moreover log(1+nE)/E >= (log n + log E)/E, so the difference between the stated
-upper and lower bounds is bounded independently of n. The limits and the O(1) statements follow. QED
+configurations, which gives the middle inequalities.) Moreover log(1+nE)/E >= (log n + log E)/E. Write
+the upper bounds as (log n + c)/E + 1, with c = 2 beta + d/4 and E = 1/C_d(beta) on the sphere, and c = beta D^2 + d/4 and E = E(X) on a
+convex set. Then the upper bound minus the lower bound is at most (c - log E)/E + 1, so this difference is bounded independently of n. The limits and the O(1) statements follow. QED
 
 **Corollary 3.** The first inequality is Theorem 1. Dividing by 1-eps gives n <= a log n + b. The tangent line of log at 2a gives
 log n <= n/(2a) + log(2a) - 1, so n <= n/2 + a(log(2a)-1) + b. Rearranging gives the stated bound. QED

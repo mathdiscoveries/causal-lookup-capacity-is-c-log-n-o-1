@@ -219,7 +219,7 @@
     },
     {
       "path": "CausalAttentionLookupCapacityLogLaw/receipt.json",
-      "source_sha256": "559d21b9cf44ee988f27cd3a469efaff50b9619b5c88d3c25ef2ac9053084c57",
+      "source_sha256": "3df03dd7b384e6a0ad3546d486278ea2b624c0d039688d22722de93477050d3b",
       "source_lines": 3786,
       "reader_sha256": "8d06a11e372060166cd6743548b8608b7f4fdd8e67f17d96eeb85e3023349ebb",
       "reader_lines": 3351,
@@ -229,7 +229,7 @@
       "path": "README.md",
       "source_sha256": "afc85c0a2f033808b956a898a2066fd85aa9d1f3c4bf7cb77171ddb056bb2bbb",
       "source_lines": 116,
-      "reader_sha256": "4b0f76babec5e525187e07dbcf37cd1de8e243d736f797f37648730ea477e064",
+      "reader_sha256": "f96324ac3a69efa8de6fa9f0a972a29751a45c2bd9e8b58392f3f66a0581d0dd",
       "reader_lines": 118,
       "summary": "reader prose normalized; reader checksum note added"
     },
@@ -243,10 +243,10 @@
     },
     {
       "path": "sources/lean-proof.md",
-      "source_sha256": "53d2cc4cc124488a82a903f56fbec624bcbe3501a3d7a7ad6151af1c6e91cdda",
-      "source_lines": 138,
-      "reader_sha256": "6842b6e8331575439e1a75454d8c85ed4bff918c9d82ab6fe6bf7bdb8dac3f45",
-      "reader_lines": 138,
+      "source_sha256": "1ae0fb8dc8bb9f1296920bfa7684e344c26b6d7edfa705cef5e86ff733b6e271",
+      "source_lines": 139,
+      "reader_sha256": "b74bff8342a60d1b0c7947e1a50c17412848179bc88b37cbd343e1cd89eda5e8",
+      "reader_lines": 139,
       "summary": "reader prose normalized"
     },
     {

@@ -95,6 +95,7 @@ In this file `β > 0` unless an entry says otherwise. Entries about the sphere h
 | The inequalities of Theorem 1 | `sphere_bounds`, for `d ≥ 2` and `n ≥ 1` | proved | `Main.lean` |
 | The inequalities of Theorem 2 | `convex_bounds`, for nonempty compact convex `X` and `n ≥ 1` | proved | `ConvexSet.lean` |
 | `log(1+nE)/E ≥ (log n + log E)/E` | `log_lower`, for `n ≥ 1`, written with `C = 1/E > 0` | proved | `Limits.lean` |
+| The upper bound minus the lower bound is at most `(c - log E)/E + 1` | No theorem states this difference. Lean bounds the distance of the maxima from `C log n`, with `C = 1/E`, instead: `abs_sub_le_of_bounds` gives `\|a - L\| ≤ \|A\| + \|C log C\|` for real numbers with `L - C log C ≤ a ≤ L + A`. It is used for `n ≥ 1` with `L = C log n` and `A = c/E + 1`, for `a = S_n` and `a = S_n^=` on the sphere with `d ≥ 2`, and for `a = S_n(X)` and `a = S_n^=(X)` on a nonempty compact convex `X` | replaced | `Limits.lean`, `Main.lean` |
 | The limits and the `O(1)` statements | `abs_sub_le_of_bounds` and `tendsto_div_log`, then `sphere_asymptotics` for `d ≥ 2` and `convex_asymptotics` for nonempty compact convex `X` | proved | `Limits.lean`, `Main.lean` |
 | Corollary 3 | `le_of_le_log` for the tangent line, then `context_length_limit`, for `d ≥ 2`, `n ≥ 1`, `0 ≤ ε < 1`, unit queries and unit keys | proved | `Limits.lean`, `Main.lean` |
 | Proposition 4, the bound for one row | `inner_sub_le`, `sum_exp_neg_le` and `biased_weight_mem`, for `c > 0`, unit queries and unit keys | proved | `Bias.lean` |
